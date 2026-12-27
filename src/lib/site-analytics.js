@@ -59,6 +59,12 @@ export function sanitizeEvent(event) {
     $cookieless_mode: original.$cookieless_mode,
     $process_person_profile: false,
   };
+  // Required input to PostHog's daily cookieless server hash. The cookieless
+  // ingestion pipeline removes raw UA and IP before event storage.
+  // IP is already available to ingestion from the ordinary HTTP request.
+  if (typeof original.$raw_user_agent === 'string' && original.$raw_user_agent) {
+    properties.$raw_user_agent = original.$raw_user_agent;
+  }
   for (const key of safeFields) {
     const value = original[key];
     if (['string', 'number', 'boolean'].includes(typeof value)) properties[key] = value;

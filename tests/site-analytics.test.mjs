@@ -22,7 +22,7 @@ test('only cookieless page events and safe properties leave the browser', () => 
       $current_url: 'https://www.yibin.ca/blog/post/?email=test@example.com#private',
       $pathname: '/blog/post/?secret=1', $referrer: 'https://example.org/private?token=secret',
       $prev_pageview_max_scroll_percentage: 0.8, $prev_pageview_duration: 12.5,
-      $ip: '127.0.0.1', email: 'test@example.com', $set: {secret: 'secret'},
+      $ip: '127.0.0.1', $raw_user_agent: 'Mock browser UA', $timezone: 'America/Toronto', email: 'test@example.com', $set: {secret: 'secret'},
       $process_person_profile: true, utm_campaign: 'private',
     },
   };
@@ -38,6 +38,8 @@ test('only cookieless page events and safe properties leave the browser', () => 
   assert.equal(properties.$process_person_profile, false);
   assert.equal(properties.email, undefined);
   assert.equal(properties.$ip, undefined);
+  assert.equal(properties.$raw_user_agent, 'Mock browser UA');
+  assert.equal(properties.$timezone, undefined);
   assert.equal(properties.$set, undefined);
   assert.equal(properties.utm_campaign, undefined);
   assert.equal(sanitizeEvent({...original,event:'$autocapture'}), null);
