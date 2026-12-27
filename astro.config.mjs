@@ -7,7 +7,7 @@ import { defineConfig } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://yibinlong.com',
+	site: 'https://www.yibin.ca',
 	integrations: [mdx(), sitemap()],
 	adapter: vercel(),
 	markdown: {

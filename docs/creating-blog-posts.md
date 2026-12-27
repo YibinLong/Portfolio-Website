@@ -3,7 +3,7 @@
 This project uses Astro's content collections.  
 In simple terms: **every `.md` or `.mdx` file in `src/content/blog` becomes a blog post**.
 
-The homepage and `/blog` page automatically read from that folder, sort posts by date, and only show published posts.
+The homepage and `/blog` page automatically read from that folder, sort posts by date, and show only published posts in production. See the [writing guide](../README.md) for local draft previews, Obsidian and Pages CMS.
 
 **File naming convention:**  
 Files are named with a date prefix: `YYYY-MM-DD-post-title.md` (e.g., `2025-11-19-my-post.md`)
@@ -72,8 +72,8 @@ Write your post content here in Markdown.
 - **`description`**: Short summary; useful for SEO and lists.
 - **`pubDate`**: Date used to sort posts (newest first).
 - **`published`**:
-  - `true` → post is **public** and shows on the homepage and `/blog`.
-  - `false` → post is **hidden** from the lists.
+  - `true` → post is **public** unless `draft: true` and shows on the homepage and `/blog`.
+  - `false` → post is excluded from production pages, RSS and sitemaps.
 
 Anything after the `---` block is your actual content, written in normal Markdown.
 
@@ -81,21 +81,7 @@ Anything after the `---` block is your actual content, written in normal Markdow
 
 ### 3. How the homepage "Recent Posts" works
 
-On the homepage (`src/pages/index.astro`), Astro runs this code:
-
-```ts
-const posts = (await getCollection('blog'))
-  .filter((post) => post.data.published)
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-  .slice(0, 5);
-```
-
-In plain language:
-
-- **`getCollection('blog')`**: Load all posts from `src/content/blog`.
-- **`.filter((post) => post.data.published)`**: Keep only posts that are **published**.
-- **`.sort(...)`**: Order posts so **newest `pubDate` comes first**.
-- **`.slice(0, 5)`**: Show only the **5 most recent** posts.
+The production homepage shows the five newest published posts by `pubDate`. Local development includes drafts.
 
 So, to make sure your new post appears under **"Recent Posts"**:
 

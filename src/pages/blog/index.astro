@@ -1,12 +1,10 @@
 ---
-import { getCollection } from 'astro:content';
+import { getPosts } from '../../blog';
 import BaseHead from '../../components/BaseHead.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
 
-const posts = (await getCollection('blog'))
-	.filter((post) => post.data.published)
-	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const posts = await getPosts(import.meta.env.DEV);
 ---
 
 <!doctype html>
@@ -28,12 +26,10 @@ const posts = (await getCollection('blog'))
 		<main>
 			<section>
                 <ul>
-                    {posts.map((post) => {
-						// Strip date prefix from filename for cleaner URLs
-						const cleanSlug = post.id.replace(/^\d{4}-\d{2}-\d{2}-/, '');
+                    {posts.map(({ post, slug }) => {
 						return (
 							<li>
-								<a class="row" href={`/blog/${cleanSlug}/`}>
+								<a class="row" href={`/blog/${slug}/`}>
 									<span class="date"><FormattedDate date={post.data.pubDate} /></span>
 									<span class="title">{post.data.title}</span>
 								</a>

@@ -12,8 +12,8 @@ const blog = defineCollection({
 			// Transform string to Date object
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
-			heroImage: image().optional(),
-			// If true, the post is published and visible on the site
+			heroImage: z.union([z.string().startsWith('/uploads/'), image()]).optional(),
+			draft: z.boolean().optional(),
 			published: z.boolean().optional(),
 		}),
 });

@@ -1,18 +1,11 @@
 ---
-import { type CollectionEntry, getCollection, render } from 'astro:content';
+import { type CollectionEntry, render } from 'astro:content';
+import { getPosts } from '../../blog';
 import BlogPost from '../../layouts/BlogPost.astro';
 
 export async function getStaticPaths() {
-	const posts = await getCollection('blog');
-	return posts.map((post) => {
-		// Strip date prefix from filename for cleaner URLs
-		// e.g., "2025-10-30-my-post" -> "my-post"
-		const cleanSlug = post.id.replace(/^\d{4}-\d{2}-\d{2}-/, '');
-		return {
-			params: { slug: cleanSlug },
-			props: post,
-		};
-	});
+	const posts = await getPosts(import.meta.env.DEV);
+	return posts.map(({ post, slug }) => ({ params: { slug }, props: post }));
 }
 type Props = CollectionEntry<'blog'>;
 

@@ -1,0 +1,48 @@
+media:
+  input: public/uploads
+  output: /uploads
+  extensions: [jpg, jpeg, png, webp, gif, avif]
+  rename: true
+
+content:
+  - name: blog
+    label: Blog posts
+    type: collection
+    path: src/content/blog
+    filename: '{year}-{month}-{day}-{primary}.md'
+    subfolders: false
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Description
+        type: text
+        required: true
+      - name: pubDate
+        label: Publication date
+        type: date
+        required: true
+        options:
+          format: MMM dd yyyy
+      - name: updatedDate
+        label: Last updated
+        type: date
+        options:
+          format: MMM dd yyyy
+      - name: heroImage
+        label: Social sharing image
+        type: image
+      - name: published
+        label: Published
+        type: boolean
+        default: false
+      - name: draft
+        label: Draft override
+        description: Keeps this post hidden even when Published is on.
+        type: boolean
+        default: false
+      - name: body
+        label: Article
+        type: rich-text
